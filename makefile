@@ -1,7 +1,5 @@
 EXE	:= $(shell basename $$PWD)
 
-CXX := $(HOME)/local/gcc-13.2.0/bin/g++
-
 CXXFLAGS =             \
     -std=c++20         \
     -O0                \
@@ -23,7 +21,7 @@ all: run
 $(EXE):
 
 run: $(EXE)
-	LD_LIBRARY_PATH=$(HOME)/local/gcc-13.2.0/lib64 ./$(EXE)
+	./$(EXE)
 	
 clean:
 	-rm -f $(EXE)

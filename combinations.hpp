@@ -27,6 +27,7 @@
 //  failed miserably.
 //  
 
+#include <cstdint>
 #include <iterator>
 #include <algorithm>
 

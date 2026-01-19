@@ -51,12 +51,12 @@ public:
             return false;
         }
 
-//     operator std::uint64_t() const {return count;}
+    operator std::uint64_t() const {return count;}
 };
 
 int main()
 {
-    const int r = 2;
+    const int r = 3;
     const int n = 9;
     std::vector<int> v(n);
     std::iota(v.begin(), v.end(), 1);
