@@ -33,7 +33,7 @@ public:
     explicit f(unsigned l) : len(l), count(0) {}
 
     template <class It>
-        bool operator()(It first, It last)  // called for each permutation
+        bool operator()(It first, It last)  // called for each combination
         {
             // count the number of times this is called
             ++count;
