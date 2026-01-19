@@ -4,25 +4,31 @@
 #include <vector>
 #include <numeric>
 
-// print out a range separated by commas,
-//    return number of values printed.
 template <class It>
-unsigned
-display(It begin, It end)
+void
+display(It first, It last, It end)
 {
-    unsigned r = 0;
-    if (begin != end)
+    std::cout << "[ ";
+    if (first != last)
     {
-        std::cout << *begin;
-        ++r;
-        for (++begin; begin != end; ++begin)
+        std::cout << *first;
+        for (++first; first != last; ++first)
         {
-            std::cout << ", " << *begin;
-            ++r;
+            std::cout << ", " << *first;
         }
     }
-    return r;
+    if (last != end)
+    {
+        std::cout << " | ";
+        std::cout << *last;
+        for (++last; last != end; ++last)
+        {
+            std::cout << ", " << *last;
+        }
+    }
+    std::cout << " ]\n";
 }
+
 
 // functor called for each combination.
 class f
@@ -35,19 +41,8 @@ public:
     template <class It>
         bool operator()(It first, It last)  // called for each combination
         {
-            // count the number of times this is called
             ++count;
-            // print out [first, mid) surrounded with [ ... ]
-            std::cout << "[ ";
-            unsigned r = display(first, last);
-            // If [mid, last) is not empty, then print it out too
-            //     prefixed by " | "
-            if (r < len)
-            {
-                std::cout << " | ";
-                display(last, std::next(last, len - r));
-            }
-            std::cout << " ]\n";
+            display(first, last, std::next(last, len - std::distance(first, last)));
             return false;
         }
 
@@ -56,8 +51,8 @@ public:
 
 int main()
 {
-    const int r = 3;
-    const int n = 9;
+    const int r = 2;
+    const int n = 5;
     std::vector<int> v(n);
     std::iota(v.begin(), v.end(), 1);
     std::uint64_t count = for_each_combination(v.begin(),
